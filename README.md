@@ -11,19 +11,21 @@
 ├── data/
 │   ├── transactions.csv         # 온라인 주문 상품 내역
 │   ├── images/                  # 상품 사진 22장 (GIF)
-│   └── source.txt               # 원본 출처와 추출 범위
+│   └── source.txt               # 원본 출처, 추출 범위, 라이선스
 ├── docs/
 │   ├── data.md                  # 데이터 설명과 표본 선정 기준
-│   ├── data-license.txt         # Microsoft 원본 라이선스
-│   ├── run.md                   # 환경 설정과 실행 방법
+│   ├── run-notebook.md          # 분석 노트북 실행 방법
 │   ├── insights.md              # 고객군별 비즈니스 인사이트
 │   ├── segments.html            # 인터랙티브 RFM 차트
 │   ├── cohort.md                # 첫 구매월별 재구매율 분석
 │   └── cohort-heatmap.png       # 월차별 재구매율 히트맵
 ├── notebooks/
 │   └── analysis_report.ipynb    # 실행 결과를 담은 분석 노트북
+├── scripts/
+│   └── prepare_data.py          # 원본 CSV에서 거래 내역과 상품 사진 추출
 ├── src/
 │   └── pipeline.py              # DataAnalyzer 분석 클래스
+├── requirements.txt             # 분석 실행에 필요한 패키지와 버전
 └── README.md                    # 프로젝트 개요, 체크리스트, 결과물 링크
 ```
 
@@ -107,7 +109,7 @@
 
 ## 제약 사항 (Constraints)
 
-- Python 3.8 이상 사용
+- 과제에서 허용하는 Python 버전은 3.8 이상이며, 이 프로젝트의 고정 의존성을 설치하려면 Python 3.12 이상 필요
 - 허용 라이브러리: NumPy, Pandas, Matplotlib, Seaborn
 - 보너스 인터랙티브 시각화에 한하여 Plotly 사용 허용
 - OpenCV, Pillow 등 이미지 처리 전용 라이브러리 사용 금지
@@ -124,7 +126,7 @@
 ### 데이터와 실행 방법
 
 - [데이터 구성과 출처](docs/data.md)
-- [분석 환경 설정과 실행 방법](docs/run.md)
+- [분석 노트북 실행 방법](docs/run-notebook.md)
 
 ### 분석 결과
 
