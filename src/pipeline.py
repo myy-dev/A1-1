@@ -39,7 +39,6 @@ class DataAnalyzer:
         df = self.df
         df["name_length"] = df["product_name"].str.len()
         paths = df["image_path"].dropna().unique()
-
         # 파일별 RGB 배열 로드와 알파 채널 제외
         pixels = [
             imread(self.data_path.parent / path)[..., :3].astype(np.float32).ravel()

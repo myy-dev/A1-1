@@ -1,6 +1,6 @@
 # 분석 데이터
 
-Microsoft AdventureWorks OLTP는 가상 자전거 회사의 주문 및 상품 정보를 담은 교육용 데이터베이스다. 이 프로젝트는 온라인 주문 고객의 재구매와 구매액을 분석한다. 금액은 원본 판매액 단위로 보고하며, 실제 시장에 일반화하려면 별도의 검증이 필요하다.
+Microsoft AdventureWorks OLTP는 가상 자전거 회사의 주문 및 상품 정보를 담은 교육용 데이터베이스다. 이 프로젝트는 온라인 주문 고객의 재구매와 구매액을 분석한다. 금액은 원본 판매액 단위로 보고한다.
 
 출처: [공식 데이터 설명](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works) · [사용한 원본 ZIP](https://github.com/microsoft/sql-server-samples/releases/tag/adventureworks#install-scripts) · [Microsoft MIT 라이선스](https://github.com/microsoft/sql-server-samples/blob/master/license.txt)
 
@@ -13,7 +13,7 @@ Microsoft AdventureWorks OLTP는 가상 자전거 회사의 주문 및 상품 �
 
 5. 주문의 상품 내역 60,398행 중 31,966행에 사진이 연결되고, 28,432행에는 사진이 없다. RFM 분석에는 사진 유무와 관계없이 60,398행을 모두 사용했다.
 
-[원본 추출 스크립트](../scripts/prepare_data.py)는 위 과정을 재현한 학습용 코드다. 실행하면 스크립트 옆의 `raw/`에서 원본 CSV를 읽어 `data/`에 거래 CSV와 GIF를 생성한다. 분석 노트북은 프로젝트 루트의 `data/`를 사용한다.
+참고: [데이터 추출 스크립트](../scripts/prepare_data.py)
 
 ## 입력 열
 
@@ -25,5 +25,3 @@ Microsoft AdventureWorks OLTP는 가상 자전거 회사의 주문 및 상품 �
 | `quantity`, `unit_price`, `discount_rate` | 주문 항목의 수량, 단가, 할인율. 이 온라인 표본에서는 수량 1, 할인율 0 |
 | `line_amount` | 할인 적용 후 상품 금액. 세금·배송비 제외. 전체 합계 29,358,677.2207 |
 | `image_path` | `data/` 기준 GIF 상대 경로. 원본 상품 사진이 없으면 빈 값 |
-
-과제 입력은 `data/transactions.csv`와 `data/images/`에 압축 해제한 상태로 보관한다.

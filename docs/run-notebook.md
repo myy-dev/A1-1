@@ -10,8 +10,6 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Python 3.14.5에서 `requirements.txt`에 지정된 버전으로 노트북 전체 실행을 확인했다.
-
 ## 노트북 실행
 
 ```sh
@@ -43,5 +41,3 @@ print(f"IQR 하한 {lower:,.2f}, 상한 {upper:,.2f}, 이상치 후보 {outliers
 _, retention = analyzer.purchase_cohorts()
 print(retention.iloc[:5, :4].mul(100).round(2))
 ```
-
-마지막 표는 첫 구매월별 M0~M3 재구매율을 퍼센트로 표시한다.
